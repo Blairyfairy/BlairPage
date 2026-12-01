@@ -21831,7 +21831,9 @@ html body .education-wrapper .edu-description.mba-readable a {line-height:1.65 !
 </style>
 
 <style id="bp-udacity-sql-teal">
-html body .udacity-nanodegrees .und-grid > .und-card.und-sql-teal {grid-column:1 !important;--und-blue:#14b8a6;}
+html body .udacity-nanodegrees .und-grid > .und-card.und-sql-teal {--und-blue:#14b8a6;}
+html body .udacity-nanodegrees .und-grid > .und-card.und-sql-teal:nth-child(13) {grid-column:1 !important;}
+@media (min-width:641px){html body .udacity-nanodegrees .und-grid {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}}
 html body .udacity-nanodegrees .und-grid > .und-card.und-sql-teal:is(:hover,:focus-visible,:focus-within) {
  border-color:rgba(20,184,166,.52) !important;
  background:linear-gradient(110deg,rgba(20,184,166,.13),rgba(158,130,156,.065) 70%,rgba(0,0,0,.025)) !important;
