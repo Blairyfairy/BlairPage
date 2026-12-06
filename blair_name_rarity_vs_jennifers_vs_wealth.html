@@ -1165,7 +1165,7 @@ html body .top-bar .credential-header .bp-brand-lockup {
 <a href="index.html" class="logo-top-left" aria-label="Return to home"><img src="BlairPageImages/blog.jpg" alt="Blair Page logo"></a>
 <div class="hero"></div>
 <section class="page-title-shell">
-  <h1 class="blog-page-title">Blair Marie Burness: Drake × McCoy Name-Rarity Signal Board</h1>
+  <h1 class="blog-page-title">Blair Marie Burness: Drake × McCoy × St Peter<br>Name-Rarity Signal Board</h1>
   <p class="hero-subtitle"><strong>Blair Marie Page Burness Drake McCoy 10/24/1987</strong> · total full-stack model: <strong>~1 in 98 septillion</strong> using Blair + Marie + Page + Burness + Drake father-line + McCoy mother-line + exact birth date.<a href="https://blairyfairy.github.io/BlairPage/san_metagaming_exploit_name_rarity.html" target="_blank" rel="noopener noreferrer">
     San metagaming exploit name rarity board
   </a> <a href="https://blairyfairy.github.io/BlairPage/jag_report_page.html"
@@ -1178,7 +1178,7 @@ html body .top-bar .credential-header .bp-brand-lockup {
    target="_blank"
    rel="noopener noreferrer"
    class="lineage-profile-btn">
-  Blair Marie Page Burness Drake McCoy<br>
+  Blair Marie Page Burness Drake McCoy St Peter<br>
   <span>Lineage • Family History • Identity Analysis</span>
 </a>
 
@@ -2276,6 +2276,32 @@ buildCompanyCards(); buildComparisonTable(); buildReferences(); initTheme(); cre
     charts=[new Chart(document.getElementById('sp-ladder'),{type:'bar',data:{labels:selected.map(x=>x[0]),datasets:[{label:'1 in N',data:selected.map(x=>x[1]*d),backgroundColor:'#9e829c',borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#f0eff4'}}},scales:{x:{type:'logarithmic',ticks,grid},y:{ticks,grid:{display:false}}}}}),new Chart(document.getElementById('sp-sensitivity'),{type:'line',data:{labels:['1','100','1,000','10,000','100,000','1,000,000'],datasets:[{label:'Full stack + exact date',data:[1,100,1000,10000,100000,1000000].map(n=>base*DAYS_1987*n),borderColor:'#4cc9f0',backgroundColor:'#4cc9f0',tension:.15}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#f0eff4'}}},scales:{y:{type:'logarithmic',ticks,grid},x:{ticks,grid}}}})];
   }
   input.addEventListener('input',render);render();
+})();
+</script>
+<script>
+(function(){
+  const input=document.getElementById('sp-denominator');
+  const subtitle=document.querySelector('.hero-subtitle');
+  const summary=document.createElement('span');
+  summary.style.display='block';
+  summary.style.marginTop='.75rem';
+  summary.innerHTML='<strong>Expanded lineage: Blair Marie Page Burness Drake McCoy × St Peter</strong><br><span id="sp-hero-odds"></span> · <a href="#st-peter-lineage">Explore expanded lineage statistics</a>';
+  subtitle.insertAdjacentElement('afterend',summary);
+  summary.className='hero-subtitle';
+  const badges=document.querySelector('.hero-badges');
+  const card=document.createElement('article');
+  card.className='badge-card';
+  card.innerHTML='<h3>St Peter expanded stack</h3><div class="metric" id="sp-top-metric"></div><p id="sp-top-percent"></p>';
+  badges.appendChild(card);
+  function update(){
+    const d=Number(input.value);
+    if(!Number.isInteger(d)||d<1||d>1e9)return;
+    const n=fullStackCurrentExact*d;
+    document.getElementById('sp-hero-odds').textContent='Illustrative full-stack odds: 1 in '+n.toExponential(4)+' (assumed St Peter factor: '+d.toLocaleString()+'×). Original figures below are baseline comparisons.';
+    document.getElementById('sp-top-metric').textContent='1 in '+n.toExponential(3);
+    document.getElementById('sp-top-percent').textContent='Modeled probability: '+(100/n).toExponential(4)+'%; expected 1987 cohort matches: '+(US_BIRTHS_1987/n).toExponential(4)+'. Illustrative, not verified ancestry odds.';
+  }
+  input.addEventListener('input',update);update();
 })();
 </script>
 </body>
