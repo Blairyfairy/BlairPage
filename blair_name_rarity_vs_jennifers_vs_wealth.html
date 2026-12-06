@@ -1437,6 +1437,17 @@ html body .top-bar .credential-header .bp-brand-lockup {
 </section>
 <div class="section-title"><div><h2>APA-style references and no-key datasets</h2><p>Public links used to build this static dashboard. No API key is required; the page stores a transparent snapshot in JavaScript.</p></div></div><section class="reference-grid" id="referenceGrid"></section>
 <article class="method-card"><h3>Methodology and caveats</h3><p>This is an odds-estimation infographic. It does <strong>not</strong> identify a person, query private records, or prove uniqueness. It uses public name-distribution sources and U.S. 1987 birth totals to create a defensible statistical range. The stricter full-stack versions can become mathematically enormous; those numbers should be framed as <strong>collision-risk estimates</strong>, not literal proof that no other person exists.</p><p>For the cleanest public wording: <strong>“A Blair Burness / Blair Marie Burness born October 24, 1987, with a Drake father-line and McCoy mother-line is statistically likely to be one-of-one in the United States under a public-name-frequency model.”</strong></p><p class="footer-note">Data snapshot generated April 28, 2026. Refresh external name-frequency links before using the page as a live case-study or public post.</p></article>
+
+<section id="st-peter-lineage" aria-labelledby="st-peter-title">
+<div class="section-title"><div><h2 id="st-peter-title">Blair Marie Page Burness Drake McCoy × St Peter</h2><p>Expanded family-line combinations and conditional rarity scenarios.</p></div></div>
+<article class="method-card"><h3>St Peter lineage sensitivity model</h3><p>St Peter, St. Peter, Saint Peter and StPeter are possible surname spellings to investigate separately. No particular ancestral branch, relationship to the historical Saint Peter, or verified surname frequency is established here. The adjustable denominator represents an assumed conditional frequency of the additional family-line criterion, not a measured genealogy probability.</p>
+<label for="sp-denominator">Assumed St Peter lineage frequency: 1 in </label><input id="sp-denominator" type="number" min="1" max="1000000000" step="1" value="10000" style="background:var(--glass-bg);color:var(--text-light);border:1px solid var(--glass-border);border-radius:10px;padding:.65rem;max-width:100%;font:inherit">
+<p class="footer-note">Default 10,000 is illustrative only. Change it to explore alternative assumptions. Existing name frequencies are inherited from the original board.</p>
+<div class="company-meta" id="sp-metrics"></div></article>
+<section class="chart-grid"><article class="dashboard-card medium"><h3>St Peter combination rarity ladder</h3><div style="height:420px;position:relative"><canvas id="sp-ladder"></canvas></div></article><article class="dashboard-card medium"><h3>Full-stack sensitivity across assumptions</h3><div style="height:420px;position:relative"><canvas id="sp-sensitivity"></canvas></div></article></section>
+<article class="dashboard-card"><h3>Expanded outcomes, odds and percentages</h3><div class="table-wrap"><table><thead><tr><th>Combination</th><th>1 in N</th><th>Modeled probability (%)</th><th>Expected matches in 1987 cohort</th></tr></thead><tbody id="sp-outcomes"></tbody></table></div><p class="footer-note">Expected matches use the original 3,809,394 birth-cohort denominator. Date-inclusive rows already include the 365-day factor; it is not applied twice. Current surnames and ancestry are not birth attributes, so these are hypothetical cohort illustrations rather than observed birth statistics.</p></article>
+<article class="method-card"><h3>Comparison with existing name and wealth signals</h3><div class="table-wrap"><table><thead><tr><th>Reference model</th><th>Full St Peter stack / reference odds denominator</th></tr></thead><tbody id="sp-comparisons"></tbody></table></div><p>These ratios compare numerical model denominators only. They do not imply wealth, social status, verified uniqueness, or an individual's likelihood of having this ancestry.</p><div class="source-list"><h4>Genealogy and frequency research</h4><p><a href="https://www.census.gov/topics/population/genealogy/data/2010_surnames.html">U.S. Census surname data</a> · <a href="https://www.familysearch.org/">FamilySearch historical records</a> · <a href="https://forebears.io/surnames">Forebears surname directory</a></p><p>Verify spelling variants and documented parent-child links before replacing the illustrative input with an evidence-based estimate. Surname frequency alone does not measure ancestry prevalence.</p></div></article>
+</section>
 </main><button id="pageScrollTop" class="page-scroll-top" aria-label="Back to top">▲</button>
 <script>
 const US_BIRTHS_1987 = 3809394, DAYS_1987 = 365, DAY_BIRTHS_1987 = US_BIRTHS_1987 / DAYS_1987;
@@ -2240,5 +2251,29 @@ buildCompanyCards(); buildComparisonTable(); buildReferences(); initTheme(); cre
 })();
 </script>
   
+
+<script>
+(function(){
+  const input=document.getElementById('sp-denominator');
+  const base=freq.blair*freq.marie*freq.page*freq.burness*parentFixed;
+  const combos=[['St Peter alone',1],['Blair + St Peter',freq.blair],['Page + St Peter',freq.page],['Burness + St Peter',freq.burness],['Drake + St Peter',freq.drake],['McCoy + St Peter',freq.mccoy],['Blair Page + St Peter',freq.blair*freq.page],['Drake × McCoy × St Peter',parentFixed],['Either parent order + St Peter',parentEither],['Blair + Drake × McCoy × St Peter',freq.blair*parentFixed],['Blair Marie Burness + St Peter',freq.blair*freq.marie*freq.burness],['Blair Marie Page + St Peter',freq.blair*freq.marie*freq.page],['Blair Burness + parents + St Peter',freq.blair*freq.burness*parentFixed],['Full lineage stack + St Peter',base],['Full lineage stack + St Peter + exact date',base*DAYS_1987]];
+  const fmt=n=>n>=1e9||n<.001?n.toExponential(4):n.toLocaleString(undefined,{maximumFractionDigits:5});
+  let charts=[];
+  function render(){
+    const d=Number(input.value);if(!Number.isFinite(d)||d<1||d>1e9||!Number.isInteger(d))return;
+    const full=base*DAYS_1987*d;
+    document.getElementById('sp-metrics').innerHTML=[['Additional rarity factor',fmt(d)+'×'],['Full stack odds','1 in '+fmt(full)],['Modeled probability',fmt(100/full)+'%'],['Expected cohort matches',fmt(US_BIRTHS_1987/full)],['Relative probability reduction',fmt(100*(1-1/d))+'%'],['Original full-stack denominator',fmt(base*DAYS_1987)]].map(([a,b])=>`<div class="meta-box"><span class="label">${a}</span><span class="value">${b}</span></div>`).join('');
+    document.getElementById('sp-outcomes').innerHTML=combos.map(([name,n])=>`<tr><td>${name}</td><td>${fmt(n*d)}</td><td>${fmt(100/(n*d))}%</td><td>${fmt(US_BIRTHS_1987/(n*d))}</td></tr>`).join('');
+    const refs=[['Original full stack',base*DAYS_1987],['Jennifer Smith',freq.jennifer*freq.smith],['Jennifer Drouin',freq.jennifer*freq.drouin],...wealthOddsModel.map(w=>[w.name,w.odds])];
+    document.getElementById('sp-comparisons').innerHTML=refs.map(([name,n])=>`<tr><td>${name}</td><td>${fmt(full/n)}×</td></tr>`).join('');
+    if(typeof Chart==='undefined')return;
+    charts.forEach(c=>c.destroy());
+    const ticks={color:'#f0eff4'},grid={color:'rgba(240,239,244,.12)'};
+    const selected=combos.filter((_,i)=>[0,1,6,7,9,12,13,14].includes(i));
+    charts=[new Chart(document.getElementById('sp-ladder'),{type:'bar',data:{labels:selected.map(x=>x[0]),datasets:[{label:'1 in N',data:selected.map(x=>x[1]*d),backgroundColor:'#9e829c',borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#f0eff4'}}},scales:{x:{type:'logarithmic',ticks,grid},y:{ticks,grid:{display:false}}}}}),new Chart(document.getElementById('sp-sensitivity'),{type:'line',data:{labels:['1','100','1,000','10,000','100,000','1,000,000'],datasets:[{label:'Full stack + exact date',data:[1,100,1000,10000,100000,1000000].map(n=>base*DAYS_1987*n),borderColor:'#4cc9f0',backgroundColor:'#4cc9f0',tension:.15}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#f0eff4'}}},scales:{y:{type:'logarithmic',ticks,grid},x:{ticks,grid}}}})];
+  }
+  input.addEventListener('input',render);render();
+})();
+</script>
 </body>
 </html>
