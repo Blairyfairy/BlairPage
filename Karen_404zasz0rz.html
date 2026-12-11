@@ -1614,13 +1614,148 @@ Odds it is PII or harassment:
 #galleryStatus{font-size:.8rem;color:#f0eff4;text-align:center}
 @media(max-width:900px){#gallery-page .gallery-wrapper{margin-top:calc(100dvh - 190px)!important}#gallery-page #galleryCarousel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}#gallery-page #galleryCarousel img{width:100%!important;height:auto!important;aspect-ratio:1;box-sizing:border-box}#crawlControl{left:16px;right:135px;width:calc(100% - 151px)}}
 </style>
-<input id="crawlControl" type="range" min="0" max="10000" value="0" aria-label="Karen Wars crawl position">
+<style id="restored-original-crawl-bar">  #karenWarsOneBarWrap{
+    position:fixed!important;
+    left:50%!important;
+    top:104px!important;
+    transform:translateX(-50%)!important;
+    width:min(760px,calc(100vw - 28px))!important;
+    height:42px!important;
+    z-index:2147483646!important;
+    display:block!important;
+    pointer-events:auto!important;
+    touch-action:none!important;
+    -webkit-user-select:none!important;
+    user-select:none!important;
+  }
+
+  #karenWarsOneBar{
+    position:absolute!important;
+    left:0!important;
+    right:0!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+    height:20px!important;
+    border-radius:999px!important;
+    border:1px solid rgba(255,242,0,.58)!important;
+    background:rgba(0,0,0,.74)!important;
+    box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 0 0 1px rgba(240,239,244,.08)!important;
+    overflow:hidden!important;
+    cursor:pointer!important;
+    pointer-events:auto!important;
+    touch-action:none!important;
+  }
+
+  #karenWarsOneBarFill{
+    position:absolute!important;
+    left:0!important;
+    top:0!important;
+    bottom:0!important;
+    width:0%!important;
+    border-radius:999px!important;
+    background:linear-gradient(90deg,rgba(255,242,0,.92),rgba(158,130,156,.95))!important;
+    box-shadow:0 0 16px rgba(255,242,0,.35)!important;
+    pointer-events:none!important;
+  }
+
+  #karenWarsOneBarGrip{
+    position:absolute!important;
+    top:50%!important;
+    left:0%!important;
+    transform:translate(-50%,-50%)!important;
+    width:34px!important;
+    height:34px!important;
+    border-radius:999px!important;
+    border:2px solid rgba(255,242,0,.95)!important;
+    background:#000!important;
+    box-shadow:0 0 0 4px rgba(0,0,0,.68),0 0 18px rgba(255,242,0,.55)!important;
+    cursor:grab!important;
+    pointer-events:none!important;
+  }
+
+  #karenWarsOneBarWrap.karen-dragging #karenWarsOneBarGrip{
+    cursor:grabbing!important;
+    box-shadow:0 0 0 5px rgba(0,0,0,.78),0 0 24px rgba(255,242,0,.85)!important;
+  }
+
+  #karenWarsOneBarLabel{
+    position:absolute!important;
+    left:50%!important;
+    bottom:100%!important;
+    transform:translateX(-50%)!important;
+    margin-bottom:2px!important;
+    color:#fff200!important;
+    font:800 10px/1 Arial,Helvetica,sans-serif!important;
+    letter-spacing:.12em!important;
+    text-transform:uppercase!important;
+    text-shadow:0 2px 8px rgba(0,0,0,.9)!important;
+    white-space:nowrap!important;
+    pointer-events:none!important;
+  }
+
+
+
+  body#gallery-page #karenWarsOneBarWrap{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(72vw, 1180px)!important;
+    max-width:calc(100vw - 220px)!important;
+    min-width:260px!important;
+    height:48px!important;
+    z-index:2147483646!important;
+    display:block!important;
+    pointer-events:auto!important;
+    touch-action:none!important;
+    -webkit-user-select:none!important;
+    user-select:none!important;
+  }
+
+  body#gallery-page #karenWarsOneBar{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  body#gallery-page #karenWarsOneBarLabel{
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    text-align:center!important;
+  }
+
+  @media(max-width:900px){
+    body#gallery-page #karenWarsOneBarWrap{
+      width:calc(100vw - 104px)!important;
+      max-width:calc(100vw - 104px)!important;
+      min-width:0!important;
+      height:46px!important;
+    }
+  }
+
+  @media(max-width:520px){
+    body#gallery-page #karenWarsOneBarWrap{
+      width:calc(100vw - 96px)!important;
+      max-width:calc(100vw - 96px)!important;
+    }
+
+    body#gallery-page #karenWarsOneBarLabel{
+      font-size:9px!important;
+      letter-spacing:.09em!important;
+    }
+  }
+
+@media(max-width:900px){#karenWarsOneBar{height:22px!important}#karenWarsOneBarGrip{width:38px!important;height:38px!important}}
+#restartKarenCrawl{display:none!important}
+</style>
+<div id="karenWarsOneBarWrap" aria-label="Karen Wars crawl position control"><div id="karenWarsOneBarLabel">Karen Wars crawl control</div><div id="karenWarsOneBar" role="slider" tabindex="0" aria-label="Karen Wars crawl position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="karenWarsOneBarFill"></div><div id="karenWarsOneBarGrip"></div></div></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), car=$('galleryCarousel'), crawl=document.querySelector('.crawl-text'), slider=$('crawlControl');
+const $=id=>document.getElementById(id), car=$('galleryCarousel'), crawl=document.querySelector('.crawl-text'), slider=$('karenWarsOneBar');
 let animation, duration=165000;
 function setup(){const progress=animation?animation.currentTime/duration:0;if(animation)animation.cancel();crawl.style.animation='none';const h=innerHeight;duration=innerWidth<=900?180000:165000;animation=crawl.animate([{transform:`translateX(-50%) rotateX(28deg) translateY(${-h*.65}px)`},{transform:`translateX(-50%) rotateX(28deg) translateY(${-crawl.scrollHeight-h}px)`}],{duration,iterations:Infinity});animation.currentTime=(progress%1)*duration;}
-setup();let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(setup,150)});slider.addEventListener('input',()=>{animation.currentTime=Number(slider.value)/10000*duration});setInterval(()=>{if(document.activeElement!==slider)slider.value=(animation.currentTime%duration)/duration*10000},150);$('restartKarenCrawl').onclick=()=>{animation.currentTime=0;slider.value=0};
+setup();let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(setup,150)});const wrap=$('karenWarsOneBarWrap'),fill=$('karenWarsOneBarFill'),grip=$('karenWarsOneBarGrip');let dragging=false;function positionBar(){const header=document.querySelector('.top-bar');wrap.style.setProperty('top',Math.max(innerWidth<=900?86:58,header?Math.round(header.getBoundingClientRect().bottom+8):0)+'px','important')}positionBar();addEventListener('resize',positionBar);addEventListener('load',positionBar);function paintBar(p){const v=(p*100)+'%';fill.style.setProperty('width',v,'important');grip.style.setProperty('left',v,'important');slider.setAttribute('aria-valuenow',Math.round(p*100))}function seek(p){p=Math.max(0,Math.min(.999999,p));animation.currentTime=p*duration;paintBar(p)}function drag(e){const r=slider.getBoundingClientRect();seek((e.clientX-r.left)/r.width)}wrap.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;animation.pause();wrap.classList.add('karen-dragging');wrap.setPointerCapture(e.pointerId);drag(e)});wrap.addEventListener('pointermove',e=>{if(dragging)drag(e)});function release(){if(!dragging)return;dragging=false;wrap.classList.remove('karen-dragging');animation.play()}wrap.addEventListener('pointerup',release);wrap.addEventListener('pointercancel',release);wrap.addEventListener('lostpointercapture',release);slider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();seek(e.key==='Home'?0:e.key==='End'?1:(animation.currentTime%duration)/duration+(e.key==='ArrowLeft'?-.01:.01))}});setInterval(()=>{if(!dragging)paintBar((animation.currentTime%duration)/duration)},150);$('restartKarenCrawl').onclick=()=>{animation.currentTime=0;paintBar(0)};
 $('themeToggle').onclick=()=>{document.body.classList.toggle('dark');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀️':'🌙'};
 const status=document.createElement('div');status.id='galleryStatus';car.before(status);
 async function load(){status.textContent='Loading gallery…';let list, manifest;for(const path of ['images2.json','EasterEggGallery/images2.json']){try{const r=await fetch(path);if(!r.ok)continue;const d=await r.json();list=Array.isArray(d)?d:d.images||d.photos||d.items;if(Array.isArray(list)&&list.length){manifest=r.url;break}}catch(e){}}if(!manifest){status.textContent='Gallery image list unavailable.';return;}
