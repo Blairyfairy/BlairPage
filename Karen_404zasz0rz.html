@@ -1638,5 +1638,307 @@ let start=null, moved=false;car.addEventListener('pointerdown',e=>{if(e.pointerT
         style="border-radius:8px;opacity:.9;">
 </div>
 
+<script>
+(function () {
+  var VIDEO_ID = '6SEo3pEWfTI';
+  var PLAYER_ID = 'left-floating-player-mgs';
+  var BUTTON_ID = 'left-floating-button-mgs';
+  var STYLE_ID = 'left-floating-player-style-mgs';
+  var OPTIONS_ID = 'left-floating-video-options-mgs';
+
+  var VIDEO_OPTIONS = [
+    { id: '6SEo3pEWfTI', label: 'Favorite Scene of Alan Rickman from Die Hard' },
+    { id: '6SEo3pEWfTI', label: 'Gossip Girl 2x06 "Blair and Serena\'s Showdown at Yale"' },
+    { id: '2-fbZwVLRLg', label: 'Blair vs Jenny gossip girl'},
+    { id: 'T_IbiVhoHtE', label: 'Gossip Girl | Paparazzi ' },
+    { id: 'PpueniYQTxA', label: 'Amber Heard Turns Into a Zombie in His Apartment | Zombieland'},
+    { id: 'eWXkRf4xQSo', label: 'Tomb Raider' },
+    { id: 'A9f-wgBXJ2E', label: 'Tomb Raider Opening Fight' },
+    { id: 'QhDRkf_XGVw', label: 'Lara Croft: Tomb Raider (3/9) — Defending the Manor (2001)' },
+    { id: '1Wzg-8sli1Y', label: 'Connecting The Elements Scene - The Fifth Element '},
+    { id: 'OLJr_IxsiMg', label: 'The Suns Song - Zelda: Ocarina of Time - Graveyard - Part 163' },
+    { id: 'x3h7xz558EY', label: 'STARGATE (1994) | Activating The Portal | MGM '},
+    { id: '_kr-7lgs3Ow', label: 'The Best of Aeryn Sun' },
+    { id: 'nzjEYhUtRGc', label: 'Lara Croft: Tomb Raider (4/9) — Garage Fight (2001)' },
+    { id: 'gA_T2uPNLto', label: 'Fullmetal Alchemist「AMV」- Philosophers Stone '},
+    { id: 'OLJr_IxsiMg', label: 'Lucy Escape'},
+    { id: 'SJ2hJezvd2I', label: 'Never give up! Never surrender!'},
+    { id: 'E4D3bZEIKxM', label: 'Philosophers Stone Power Has a BRUTAL Price Tag'},
+    { id: 'JJxbAUa210k', label: 'Eclipse - Berserk 1997'},
+    { id: 'qnlhVVwBfew', label: 'TOOL - Rosetta Stoned (Audio)'},
+    { id: 'qJFT33GDR10', label: 'Alien Covenant 2017 - David Releases Plague 4K HD '},
+    { id: 'vBC_eELIR7I', label: 'Aliens - Queen Takes Bishop'},
+    { id: 'luuYRrPaEpM', label: 'Pitch Black (5/10) Movie CLIP - The Dark Brings Devils (2000) HD '},
+    { id: 'XFsXs2Vd48E', label: 'Escape from the Prison Moon | The Chronicles of Riddick | CLIP '},
+    { id: 'L_Cb1OepkY8', label: 'The Final Race | The Fast And The Furious (2001) | Screen Bites'},
+    { id: 'nhPaWIeULKk', label: 'Gorillaz - Stylo (Official Video)'},
+    { id: 'DAOP2tGjK6U', label: 'We Still Have No Drop Shipping Parts Counter The Fast And The Furious | Deep Enough'},
+    { id: '5dbi4N6NGn4', label: 'Serial Experiments Lain - Cyberia Theme'},
+    { id: 'amcXOj-h7fQ', label: 'Stupid B*Tch'},
+    { id: '_2m9c979iHY', label: 'Lucy vs Bando (Elfen lied)'},
+    { id: '4j9vntnBbv4', label: 'Elfen Lied lucy pokes bando eyes'},
+    { id: 'fo45o69HaKI', label: 'How 2 Tell HR By Blair Page' },
+    { id: 'Lwt7zI9XQoo', label: 'Trailer Park Boys - Little Crimes ' },
+    { id: 'rcwoiWDL2AE', label: 'Duct Tape & Forget It | Handyman Corner | The Red Green Show' },
+    { id: 'yfwBEWBkxEY', label: 'Sesame Street: Yip Yips Sing Their Martian Family Song' },
+    { id: 'UOD8Q21frbc', label: 'I heard' },
+    { id: 'ms90Ta0N95c', label: 'GoldenEye 007, But in Pokémon Snap' },
+    { id: '2_kMzbqFs6c', label: 'Pokemon Snap Kingler' },
+    { id: '3v5htiIr-6g', label: 'Dont Tell Me That Its Over' },
+    { id: 'k-M1Pae3p4M', label: 'Finch - What It Is To Burn' },
+    { id: 'EknF6snklKg', label: 'Box Car Racer - Tiny Voices (Explicit)' },
+    { id: 'HbOX7yyL8VM', label: 'The Red Green Show - S01 E02 The Elvis Sighting' },
+    { id: 'jx-7nRpJ8y0', label: 'Soul City Southern Culture On The Skids' },
+    { id: 'esakMUbzAIY', label: 'Lobster Magnet' },
+    { id: 'u7wSlAgEcvg', label: 'Lou Reed - Satellite of Love' },
+    { id: 'CjnB56tSCQI', label: 'KATSEYE (캣츠아이) — Gabriela (Official MV)' },
+    { id: 'OGtjmCgXIHk', label: 'Front Line Assembly - Tactical Neural Implant' },
+    { id: 'TGtbcJndz74', label: 'Tanya Tucker - Delta Dawn' },
+    { id: 'D0IU6Fkyn4E', label: 'Escaping The Demon Hand Idle Hands' },
+    { id: '7iNbnineUCI', label: 'The Offspring The Kids Arent Alright' },
+    { id: 'eINjPkO7w4M', label: '에픽하이Epik High Fan' },
+    { id: 'OpTKLNjUdwQ', label: '에픽하이(Epik high) - One (Feat. 지선)' },
+    { id: 'iAJW9JuW-jQ', label: '트로트 + High Technology by EPIK HIGH (Music Video)' },
+    { id: 'IwrMl4VIA9w', label: 'X-Play Episode 225' },
+    { id: 'rOll8aUK-8w', label: 'Blair Morgan 7c' },
+    { id: '0sEYxJuJ3EM', label: 'Avalanche Snowboard Scene | XXX (2002) Vin Diesel, Movie CLIP HD ' },
+    { id: 'Y4mSVqiBB_A', label: 'xXx 2002 Adrenaline' },
+    { id: 'BS6U6iU3jPk', label: 'Burnout Paradise Remastered - Reveal Trailer | PS4 ' },
+    { id: 's5ZGEG-kqig', label: 'AS HEAVEN IA WIDE - Garbage ( GRAN TURISMO 1 GAMEPLAY) ' },
+    { id: 'TGtbcJndz74', label: 'Donald Trumps Cringe Worthy Attempt To Date Brooke Shields' },
+    { id: 'W8r-tXRLazs', label: 'The Buggles - Video Killed The Radio Star ' },
+    { id: 'MmyaYcWkpwQ', label: 'Excel Saga the bullet of justice' },
+    { id: '_zR6ROjoOX0', label: 'Sesame Street - Savion teaches tap dancing ' },
+    { id: 'oR-U0MMTBqE', label: 'Glover (N64) - Full Game 100% Walkthrough' },
+    { id: 'RDfaV9KZG1gMs', label: 'Eminem - Tonya (Skit) & Same Song and Dance' },
+    { id: 'u7wSlAgEcvg', label: 'TOOL - Third Eye (Official Audio) ' },
+    { id: '0qj67KE5VXI', label: 'How to Break the Rosebud Money Cheat in The Sims 1 with Claire Charming' },
+    { id: 'EHeczaMAvsQ', label: 'Mileena Wins | Mortal Kombat 11' },
+    { id: 'WCmwClf0F8g', label: 'Epic of Gilgamesh in two minutes by Patrick Stewart' },
+    { id: 'XS088Opj9o0', label: 'Madonna - Frozen' },
+    { id: 'Bk7vwjQcxnA', label: 'The Rapture (Fear Is A Mind Killa Mix)' },
+    { id: 'C3lWwBslWqg', label: 'Sting - Desert Rose' },
+    { id: '6XFYV2h5gAo', label: 'Dune Shield Practice Knife Fight 1984 vs 2021' },
+    { id: '-YMdn7aEEtU', label: 'Is Darkwing Duck [NES] Worth Playing Today? - SNESdrunk' },
+    { id: 'GIkUvjy2cI4', label: 'Troy, Gabriella - Breaking Free' },
+    { id: '8OufgrLkpN0', label: 'Ragnarok Origin I hide until they left then I break the emp | Emperium Overrun' },
+    { id: 'IC41_PGuCpc', label: 'Mortal Kombat 11 - Mileena All Intros & Victories' },
+    { id: '2UOGZw0jZG0', label: 'RAMMSTEIN - Feuer frei -xXx-' },
+    { id: 'pkAtNjRSZds', label: 'Excite Bike Rosemarys Baby Exciters' },
+    { id: 'YfjCCLF-tpA', label: 'Crusty Demons PS2 Gameplay' },
+    { id: 'czkJ9zMxGWs', label: 'Krustys Super Fun House Longplay' },
+    { id: '79SbQ2np8Eg', label: 'Salad Fingers sings Over The Rainbow' },
+    { id: 'n04oPNq-MUY', label: 'whats the prob dog?' },
+    { id: 'tejIVVgLHi8', label: 'Zenon: Girl Of The 21st Century' },
+    { id: 'VU-P_lbidB8', label: 'Antitrust - satellite uplink code' },
+    { id: 'Bmz67ErIRa4', label: 'Hackers (8/13) Movie CLIP - Hack the Gibson (1995) HD' },
+    { id: '6IDT3MpSCKI', label: 'The Matrix White Rabbit Scene HD' },
+    { id: 'NkVsJGl5d6E', label: 'Mandy Moore - Candy' },
+    { id: 'ot0UDplL0fo', label: 'Lindsay Lohan - First' },
+    { id: 'IMFha1nmeXc', label: 'Toot Sweets - Chitty Chitty Bang Bang ' },
+    { id: '04UjShXZbD0', label: 'Melanie Martinez - Mad Hatter' },
+    { id: 'YC1E8yVJIS4', label: 'Rocky Horror Picture Show The Time Warp' },
+    { id: 'Lf8JV41HJN8', label: 'Skip navigation C64 Longplay - Rocky Horror Show' },
+    { id: 'eUlF0K8WyqM', label: 'The 3D Adventures of Sailor Moon'},
+    { id: 'wKnLBNS9jDw', label: 'Strong Bad Email'},
+    { id: 'aLztbqotpnQ', label: 'South Park Chefs Luv Shack Asses In Space'},
+    { id: 'vbTsSWIF4jA', label: 'Beavis and Butt-Head - Burger World'},
+    { id: 'V9-r8NZmbFE', label: 'KMFDM- Sucks'},
+    { id: 'jGmZocEwk_c', label: 'Beavis and Butt-Head - This sucks, change it'},
+    { id: 'UbxUSsFXYo4', label: 'Dolly Parton - 9 To 5' },
+    { id: 'I6WXVqg48Qs', label: 'Swinging on a Star Hudson Hawk' },
+    { id: 'OY0Mk9kTs8M', label: 'Skip navigation Four Rooms (9/10) Movie CLIP' },
+    { id: '_9dYvfao6WY', label: 'Suite Life of Zack and Cody' },
+    { id: 'irxZsKBTXCQ', label: 'Jessica Simpson Public Affair' },
+    { id: '7BKKaKT_dtM', label: 'Bay City Holy Roller Loler Roller Rink' },
+    { id: 'F9X3UL5tBV4', label: 'Holy Roller Novocaine ' },
+    { id: 'Vv9mcsQUKHk', label: 'X Play Full Episode ET Episode' },
+    { id: 'GIqxlNkxMvs', label: "Don't Take My Lighter! — Charlie's Angels Chair Fight" },
+    { id: 'leopt__ATR0', label: "Ariana Grande, Miley Cyrus, Lana Del Rey — Don't Call Me Angel (Charlie's Angels)" },
+    { id: 'Uh64nPT7JWk', label: 'The IT Crowd — Bomb Robot' },
+    { id: '9mQJaXwGPlg', label: 'Enrique Iglesias - Escape' },
+    { id: 'WiwZY9B6EjM', label: 'Halo 2 Anniversary - Giving the Covenant Back Their Bomb' },
+    { id: 'AE4Zyqny5bw', label: 'Halo 2 Anniversary Cutscenes - 14 - Helljumpers HD (Blur Studios)' },
+    { id: '4OYzXpQRcNE', label: 'Mega64: Metal Gear Solid' },
+    { id: 'o7aShcmEksw', label: 'Paula Abdul - Cold Hearted' },
+    { id: 'MlROt6mL2T0', label: 'Slytherin Pride || You Should See Me In A Crown - FMV' },
+    { id: '-qf51NgPJoM', label: 'DEATH EATERS | Believer' },
+    { id: 'ZUZd4Oa9Wn8', label: 'KMFDM — Anarchy' },
+    { id: '0h-j4qFR3wg', label: "Whitest Kids U' Know — Nail Gun / Necronomicon" },
+    { id: 'cLBospQs9Hk', label: 'Anarchy!' },
+    { id: '3F1d3QWsyk0', label: "Robot Chicken — The Emperor's Phone Call" },
+    { id: 'eWBNCnU_PK0', label: 'SNL — Cut for Time: My Little Step Children (Natalie Portman)' },
+    { id: 'fhfcWTZeP1k', label: 'Folgers Incest Commercial — Extended Cut' }
+  ];
+
+  var activeVideoId = VIDEO_ID;
+  var activeVideoTitle = VIDEO_OPTIONS[0].label;
+  var EMBED_BASE = 'https://www.youtube.com/embed/';
+
+  function buildSrc(muted) {
+    return EMBED_BASE + activeVideoId +
+      '?autoplay=1' +
+      '&mute=' + (muted ? '1' : '0') +
+      '&controls=1' +
+      '&playsinline=1' +
+      '&rel=0' +
+      '&modestbranding=1' +
+      '&enablejsapi=1';
+  }
+
+  function removeOld() {
+    [PLAYER_ID, BUTTON_ID, STYLE_ID, OPTIONS_ID].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.parentNode.removeChild(el);
+    });
+  }
+
+  function injectStyle() {
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+
+    style.innerHTML =
+      '#' + PLAYER_ID + '{position:fixed!important;left:20px!important;bottom:78px!important;width:260px!important;height:150px!important;z-index:2147483000!important;border-radius:12px!important;overflow:hidden!important;background:#000!important;box-shadow:0 10px 25px rgba(0,0,0,.6)!important;display:none!important;}' +
+      '#' + PLAYER_ID + '.open{display:block!important;}' +
+      '#' + OPTIONS_ID + '{position:fixed!important;left:20px!important;bottom:236px!important;width:260px!important;z-index:2147483002!important;display:none!important;grid-template-columns:1fr!important;gap:6px!important;padding:8px!important;border-radius:12px!important;background:rgba(23,14,32,.84)!important;border:1px solid rgba(240,239,244,.28)!important;box-shadow:0 10px 25px rgba(0,0,0,.50)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;box-sizing:border-box!important;max-height:44vh!important;overflow-y:auto!important;overscroll-behavior:contain!important;}' +
+      '#' + OPTIONS_ID + '.open{display:grid!important;}' +
+      '#' + OPTIONS_ID + ' button{width:100%!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:10px!important;padding:6px 7px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font:700 10.5px/1.18 Inter,system-ui,sans-serif!important;text-align:left!important;cursor:pointer!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important;}' +
+      '#' + OPTIONS_ID + ' button.active,#' + OPTIONS_ID + ' button:hover{background:rgba(158,130,156,.42)!important;}' +
+      '#' + PLAYER_ID + ' iframe{width:100%!important;height:100%!important;border:0!important;display:block!important;background:#000!important;}' +
+      '#' + BUTTON_ID + '{position:fixed!important;left:20px!important;bottom:20px!important;width:52px!important;height:52px!important;z-index:2147483001!important;border-radius:50%!important;border:1px solid rgba(240,239,244,.35)!important;background:rgba(58,62,59,.72)!important;color:#fff!important;cursor:pointer!important;font-size:1.15rem!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 8px 20px rgba(0,0,0,.45)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;touch-action:manipulation!important;}' +
+      '#' + BUTTON_ID + ':hover{background:rgba(158,130,156,.34)!important;transform:translateY(-2px)!important;}' +
+      '@media(max-width:640px){#' + PLAYER_ID + '{left:12px!important;bottom:72px!important;width:calc(100vw - 24px)!important;height:calc((100vw - 24px) * .5625)!important;}#' + OPTIONS_ID + '{left:12px!important;bottom:calc(72px + ((100vw - 24px) * .5625) + 8px)!important;width:calc(100vw - 24px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:7px!important;max-height:38vh!important;}#' + OPTIONS_ID + ' button{font-size:9.5px!important;line-height:1.12!important;padding:6px!important;}#' + BUTTON_ID + '{left:12px!important;bottom:12px!important;}}';
+
+    document.head.appendChild(style);
+  }
+
+  function createPlayer() {
+    removeOld();
+    injectStyle();
+
+    var player = document.createElement('div');
+    player.id = PLAYER_ID;
+
+    var options = document.createElement('div');
+    options.id = OPTIONS_ID;
+
+    var button = document.createElement('button');
+    button.id = BUTTON_ID;
+    button.type = 'button';
+
+    var state = 'closed';
+
+    function setButton() {
+      if (state === 'closed') button.innerHTML = '▶';
+      if (state === 'muted') button.innerHTML = '🔊';
+      if (state === 'playing') button.innerHTML = '🔇';
+      if (state === 'stopped') button.innerHTML = '✕';
+      button.setAttribute('aria-label', activeVideoTitle);
+      button.setAttribute('title', activeVideoTitle);
+    }
+
+    function pauseOtherYouTubeFrames() {
+      document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+        try {
+          frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        } catch (e) {}
+      });
+    }
+
+    function loadIframe(muted) {
+      pauseOtherYouTubeFrames();
+      player.innerHTML =
+        '<iframe src="' + buildSrc(muted) + '" title="' + activeVideoTitle.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+    }
+
+    VIDEO_OPTIONS.forEach(function(item){
+      var optionButton = document.createElement('button');
+      optionButton.type = 'button';
+      optionButton.textContent = item.label;
+
+      if(item.id === activeVideoId) optionButton.className = 'active';
+
+      optionButton.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+
+        activeVideoId = item.id;
+        activeVideoTitle = item.label;
+
+        options.querySelectorAll('button').forEach(function(btn){
+          btn.classList.remove('active');
+        });
+
+        optionButton.classList.add('active');
+        setButton();
+
+        if(state === 'closed' || state === 'stopped') {
+          state = 'muted';
+          player.classList.add('open');
+          options.classList.add('open');
+          loadIframe(true);
+          setButton();
+          return;
+        }
+
+        if(state === 'muted') loadIframe(true);
+        if(state === 'playing') loadIframe(false);
+      });
+
+      options.appendChild(optionButton);
+    });
+
+    button.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      if(state === 'closed') {
+        state = 'muted';
+        player.classList.add('open');
+        options.classList.add('open');
+        loadIframe(true);
+        setButton();
+        return;
+      }
+
+      if(state === 'muted') {
+        state = 'playing';
+        loadIframe(false);
+        setButton();
+        return;
+      }
+
+      if(state === 'playing') {
+        state = 'stopped';
+        player.innerHTML = '';
+        player.classList.add('open');
+        options.classList.add('open');
+        setButton();
+        return;
+      }
+
+      if(state === 'stopped') {
+        state = 'closed';
+        player.innerHTML = '';
+        player.classList.remove('open');
+        options.classList.remove('open');
+        setButton();
+      }
+    });
+
+    document.body.appendChild(player);
+    document.body.appendChild(options);
+    document.body.appendChild(button);
+
+    setButton();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createPlayer);
+  } else {
+    createPlayer();
+  }
+})();
+</script>
 </body>
 </html>
